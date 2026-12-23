@@ -1,24 +1,25 @@
+
 const axios = require("axios");
 
 async function fetchWeather() {
   const response = await axios.get(
-    "https://api.open-meteo.com/v1/forecast",
+    "https://api.weatherapi.com/v1/current.json",
     {
       params: {
-        latitude: 36.75,
-        longitude: 3.06,
-        current: "temperature_2m,relative_humidity_2m",
-        timezone: "auto"
-      }
+        key: process.env.WEATHERAPI_KEY,
+        q: "Algiers",
+        aqi: "no"
+      },
+      timeout: 15000
     }
   );
 
   const current = response.data.current;
 
   return {
-    temperature: current.temperature_2m,
-    humidity: current.relative_humidity_2m,
-    timestamp: new Date(current.time)
+    temperature: current.temp_c,
+    humidity: current.humidity,
+    timestamp: new Date(current.last_updated)
   };
 }
 
